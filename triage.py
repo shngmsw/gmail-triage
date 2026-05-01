@@ -74,10 +74,10 @@ def classify(
 def build_chat_card(sender: str, subject: str, result: TriageResult) -> dict:
     """Render a Google Chat card v2 message. Avoids interpreting sender input as markup."""
     rows = [
-        {"keyValue": {"topLabel": "Category", "content": result.category}},
-        {"keyValue": {"topLabel": "Priority", "content": str(result.priority)}},
-        {"keyValue": {"topLabel": "From", "content": sender}},
-        {"keyValue": {"topLabel": "Subject", "content": subject}},
+        {"decoratedText": {"topLabel": "Category", "text": result.category}},
+        {"decoratedText": {"topLabel": "Priority", "text": str(result.priority)}},
+        {"decoratedText": {"topLabel": "From", "text": sender}},
+        {"decoratedText": {"topLabel": "Subject", "text": subject}},
         {"textParagraph": {"text": result.summary}},
     ]
     if result.action_plan:
