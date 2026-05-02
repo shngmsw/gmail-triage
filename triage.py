@@ -47,8 +47,8 @@ def classify(
     user_content = (
         f"Sender: {sender_email}\n"
         f"Subject: {subject}\n"
-        f"User_Calendar_Busy: {json.dumps(busy_slots or [], ensure_ascii=False)}\n"
-        f"\n--- Body ---\n{body}"
+        f"Body:\n{body}\n"
+        f"User_Calendar_Busy: {json.dumps(busy_slots or [], ensure_ascii=False)}"
     )
 
     response = client.messages.parse(
